@@ -1024,6 +1024,26 @@
     "REG-143": {
       "suite_id": "SUITE-ENGINE-FULL",
       "case_id": "V5-ZHL-SHALLOW-LAST-STOP"
+    },
+    "ISSUE220-AIR-ONLY": {
+      "suite_id": "SUITE-ISSUE-220",
+      "case_id": "ISSUE220-AIR-ONLY"
+    },
+    "ISSUE220-TRAVEL-ENABLED": {
+      "suite_id": "SUITE-ISSUE-220",
+      "case_id": "ISSUE220-TRAVEL-ENABLED"
+    },
+    "ISSUE220-EXPLICIT-OFF": {
+      "suite_id": "SUITE-ISSUE-220",
+      "case_id": "ISSUE220-EXPLICIT-OFF"
+    },
+    "ISSUE220-LEGACY-FALLBACK": {
+      "suite_id": "SUITE-ISSUE-220",
+      "case_id": "ISSUE220-LEGACY-FALLBACK"
+    },
+    "ISSUE220-STALE-SCHEDULE": {
+      "suite_id": "SUITE-ISSUE-220",
+      "case_id": "ISSUE220-STALE-SCHEDULE"
     }
   },
   "findings": [
@@ -2621,11 +2641,15 @@
         "type": "marker",
         "marker": "AUDIT-UNIT:UI-GAS-CARDS"
       },
-      "fingerprint": "4309cbefd741ef2a5a8a6ad9c611c40493629b9acf58a3c517ed2e20f619042f",
+      "fingerprint": "c9bb5d6d00ec32230df8b7b41fc48b045b311c70ed8df8bc03b72e722e1d7b69",
       "last_read_fingerprint": null,
       "audit_issue": 148,
-      "evidence": [],
-      "regression_cases": [],
+      "evidence": [
+        "SUITE-ISSUE-220/ISSUE220-STALE-SCHEDULE"
+      ],
+      "regression_cases": [
+        "ISSUE220-STALE-SCHEDULE"
+      ],
       "issue": "Cycle 35 structured read \u00e2\u20ac\u201d no actionable findings"
     },
     {
@@ -2892,11 +2916,23 @@
         "type": "marker",
         "marker": "AUDIT-UNIT:UI-PROFILE-PRESETS"
       },
-      "fingerprint": "d9a23a3a331a531c8523355321b914cba3d19db3fc81194e9595a62aa4c3c85a",
+      "fingerprint": "b4246a963b11f76f870f0cacfd40d81d1e462d98464f0fbd5be1dcdf762d3a86",
       "last_read_fingerprint": null,
       "audit_issue": 159,
-      "evidence": [],
-      "regression_cases": [],
+      "evidence": [
+        "SUITE-ISSUE-220/ISSUE220-AIR-ONLY",
+        "SUITE-ISSUE-220/ISSUE220-TRAVEL-ENABLED",
+        "SUITE-ISSUE-220/ISSUE220-EXPLICIT-OFF",
+        "SUITE-ISSUE-220/ISSUE220-LEGACY-FALLBACK",
+        "SUITE-ISSUE-220/ISSUE220-STALE-SCHEDULE"
+      ],
+      "regression_cases": [
+        "ISSUE220-AIR-ONLY",
+        "ISSUE220-TRAVEL-ENABLED",
+        "ISSUE220-EXPLICIT-OFF",
+        "ISSUE220-LEGACY-FALLBACK",
+        "ISSUE220-STALE-SCHEDULE"
+      ],
       "issue": "Audit issue #159"
     },
     {
@@ -3912,6 +3948,33 @@
       ],
       "fingerprint": "3cc5e4b88b3d7c22869c939061e2018049f322cc4dafa47f888a608810b62be6",
       "last_read_fingerprint": "3cc5e4b88b3d7c22869c939061e2018049f322cc4dafa47f888a608810b62be6"
+    },
+    {
+      "id": "TEST-ISSUE-220-REGRESSION",
+      "path": "dev/issue220_regression.py",
+      "layer": "test_infrastructure",
+      "boundary": {
+        "type": "whole_file"
+      },
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "fingerprint": "0b053c614b6a7f3b159e4678a7cb099bc9c5cff0ba4de60868594d53ae1c7d31",
+      "last_read_fingerprint": null,
+      "evidence": [
+        "SUITE-ISSUE-220/ISSUE220-AIR-ONLY",
+        "SUITE-ISSUE-220/ISSUE220-TRAVEL-ENABLED",
+        "SUITE-ISSUE-220/ISSUE220-EXPLICIT-OFF",
+        "SUITE-ISSUE-220/ISSUE220-LEGACY-FALLBACK",
+        "SUITE-ISSUE-220/ISSUE220-STALE-SCHEDULE"
+      ],
+      "issue": "GitHub #220 saved profile travel gas regression",
+      "regression_cases": [
+        "ISSUE220-AIR-ONLY",
+        "ISSUE220-TRAVEL-ENABLED",
+        "ISSUE220-EXPLICIT-OFF",
+        "ISSUE220-LEGACY-FALLBACK",
+        "ISSUE220-STALE-SCHEDULE"
+      ]
     },
     {
       "id": "TEST-ISSUE-142-REGRESSION",
@@ -6876,6 +6939,25 @@
         "ISSUE141-M1-PSCR-BYPASS",
         "ISSUE141-L1-RESOLVE-SAC",
         "ISSUE141-L2-TRIMIX-NULL"
+      ]
+    },
+    {
+      "id": "SUITE-ISSUE-220",
+      "command": [
+        "{python}",
+        "dev/issue220_regression.py"
+      ],
+      "profiles": [
+        "ci",
+        "release"
+      ],
+      "timeout_seconds": 180,
+      "case_ids": [
+        "ISSUE220-AIR-ONLY",
+        "ISSUE220-TRAVEL-ENABLED",
+        "ISSUE220-EXPLICIT-OFF",
+        "ISSUE220-LEGACY-FALLBACK",
+        "ISSUE220-STALE-SCHEDULE"
       ]
     },
     {

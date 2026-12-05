@@ -4978,14 +4978,6 @@ function _presetPlannerMode(p) {
   return p.plannerMode === 'rec' ? 'rec' : 'tec';
 }
 
-function _presetDepthM(p) {
-  return p.depthM;
-}
-
-function _presetDepthDisplay(p) {
-  return depthStampToSwitchDisplay(_presetDepthM(p), units);
-}
-
 function confirmLegacyProfilePreset(idx) {
   const presets = getProfilePresets();
   const p = presets[idx];
@@ -5012,10 +5004,7 @@ function confirmLegacyProfilePreset(idx) {
 }
 
 function _ensurePresetPlannerMode(mode) {
-  const current = plannerAlgo === 'rec' ? 'rec' : 'tec';
-  if (current === mode) return;
-  if (mode === 'rec') setPlannerAlgo('rec');
-  else setPlannerAlgo(current === 'tec' ? plannerAlgo : 'ZHLC_GF');
+  if ((plannerAlgo === 'rec') !== (mode === 'rec')) setPlannerAlgo(mode === 'rec' ? 'rec' : 'ZHLC_GF');
 }
 
 function _renderProfilePresetModal() {
@@ -5035,7 +5024,7 @@ function _renderProfilePresetModal() {
     const complete = _profilePresetIsComplete(p);
     const modeLabel = complete ? (_presetPlannerMode(p) === 'rec' ? 'REC' : 'TEC') : 'UNKNOWN';
     const depthLine = complete
-      ? `${_presetDepthDisplay(p)}${du} / ${p.bt}min`
+      ? `${depthStampToSwitchDisplay(p.depthM, units)}${du} / ${p.bt}min`
       : `${p.depth ?? '?'} / ${p.bt ?? '?'}min (setup required)`;
     const setupBtn = complete ? '' :
       `<button onclick="confirmLegacyProfilePreset(${i})" style="padding:5px 10px;background:none;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;">Setup</button>`;
@@ -5139,7 +5128,7 @@ function loadProfilePreset(idx) {
     return;
   }
   _ensurePresetPlannerMode(_presetPlannerMode(p));
-  const depthDisp = depthStampToSwitchDisplay(_presetDepthM(p), units);
+  const depthDisp = depthStampToSwitchDisplay(p.depthM, units);
   const dEl = getPlannerInputEl('decoDepth');
   const bEl = getPlannerInputEl('decoBT');
   if (dEl) {
@@ -5170,7 +5159,6 @@ function loadProfilePreset(idx) {
       toggleDecoTrimix?.(1);
       toggleDecoCustomO2?.('dg2Mix', 'dg2CustomField');
       toggleDecoTrimix?.(2);
-      updateGasMODDisplays?.();
     }
   }
   if (_presetPlannerMode(p) === 'tec') {
