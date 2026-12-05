@@ -4,7 +4,7 @@
 
 **Baseline:** `2f4843b3d4032c07c95a08fa9407130c681998b0`
 **Epoch:** `v5-risk-first-active`
-**Units:** 213 total; 0 unread; 124 in progress; 1 read; 88 verified.
+**Units:** 214 total; 0 unread; 125 in progress; 1 read; 88 verified.
 **Gate:** `python -m tools.audit check --profile static`
 
 ## Operating Rules
@@ -62,7 +62,7 @@ Run the first unfinished `Rxx` cycle in this table. The cycle table below is the
 | R13 | UI-ALGORITHM-SETTINGS, UI-SETTINGS-CONTROLS | 721 | - | V4 R13: Algorithm and settings controls risk-first READ; current lines: 721; sessions: 2 |
 | R14 | UI-SETTINGS, UI-UNIT-HELPERS, UI-UNIT-SWITCHING | 1209 | - | V4 R14: Settings persistence and unit helpers risk-first READ; current lines: 1209; sessions: 3 |
 | R15 | APP-SURFACE-INTERVAL, APP-GAS-TABLE | 691 | - | V4 R15: Surface interval and gas table cores risk-first READ; current lines: 691; sessions: 2 |
-| R16 | UI-GAS-INPUTS, UI-GAS-CARDS | 505 | ENG-ZHL-GAS | V4 R16: Gas input/card UI risk-first READ; current lines: 505; sessions: 1 |
+| R16 | UI-GAS-INPUTS, UI-GAS-CARDS | 504 | ENG-ZHL-GAS | V4 R16: Gas input/card UI risk-first READ; current lines: 505; sessions: 1 |
 | R17 | APP-GAS-PLAN | 554 | - | V4 R17: Gas plan core risk-first READ; current lines: 554; sessions: 1 |
 | R18 | APP-CONTINGENCY | 591 | - | V4 R18: Contingency core risk-first READ; current lines: 591; sessions: 1 |
 | R19 | UI-VPM-RENDER, UI-ZHL-RESULTS | 969 | - | V4 R19: VPM/ZHL results rendering risk-first READ; current lines: 969; sessions: 2 |

@@ -347,15 +347,14 @@ function removeTravelGas() {
   document.getElementById('addTravelGasBtn').style.display = 'block';
 }
 
-/** True when travel gas is configured — card visible, add-btn hidden, or table shows travel descent. */
+/** Read current gas inputs, not the descent row from a previous calculation. */
 function isTravelGasConfigured() {
   const card = document.getElementById('travelGasCard');
   if (!card) return false;
   if (card.dataset.active === 'true') return true;
   if (card.style.display && card.style.display !== 'none') return true;
   const btn = document.getElementById('addTravelGasBtn');
-  if (btn && btn.style.display === 'none') return true;
-  return !!getTravelGasFromTable();
+  return btn?.style.display === 'none';
 }
 
 /** Read travel gas from rendered descent row when settings card state is stale. */

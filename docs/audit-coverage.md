@@ -20,7 +20,7 @@
 | pwa | 3 | 0 | 2 | 0 | 1 |
 | release_config | 1 | 0 | 1 | 0 | 0 |
 | test | 1 | 0 | 1 | 0 | 0 |
-| test_infrastructure | 60 | 0 | 32 | 0 | 28 |
+| test_infrastructure | 61 | 0 | 33 | 0 | 28 |
 | tooling | 55 | 0 | 28 | 0 | 27 |
 | ui_core | 17 | 0 | 17 | 0 | 0 |
 | ui_shell | 2 | 0 | 2 | 0 | 0 |
@@ -28,7 +28,7 @@
 | web_markup | 7 | 0 | 7 | 0 | 0 |
 | web_runtime | 24 | 0 | 22 | 0 | 2 |
 | worker | 2 | 0 | 0 | 0 | 2 |
-| **Total** | **213** | **0** | **124** | **1** | **88** |
+| **Total** | **214** | **0** | **125** | **1** | **88** |
 
 ## Units
 
@@ -42,7 +42,7 @@
 | UI-TOOLS-TISSUES | web_runtime | `index.html:3928` | 372 | P2 | IN_PROGRESS | - |
 | UI-TOOLS-EXPOSURE | web_runtime | `index.html:4300` | 233 | P1 | IN_PROGRESS | - |
 | UI-SETTINGS | web_runtime | `index.html:4533` | 395 | P1 | IN_PROGRESS | - |
-| UI-PROFILE-PRESETS | web_runtime | `index.html:4928` | 508 | P2 | IN_PROGRESS | - |
+| UI-PROFILE-PRESETS | web_runtime | `index.html:4928` | 508 | P2 | IN_PROGRESS | ISSUE220-AIR-ONLY, ISSUE220-TRAVEL-ENABLED, ISSUE220-EXPLICIT-OFF, ISSUE220-LEGACY-FALLBACK, ISSUE220-STALE-SCHEDULE |
 | UI-CONFIG-PRESETS | web_runtime | `index.html:5436` | 185 | P2 | IN_PROGRESS | - |
 | UI-APP-INIT | web_runtime | `index.html:5621` | 172 | P1 | IN_PROGRESS | - |
 | UI-PWA-LIFECYCLE | pwa | `index.html:5793` | 98 | P1 | IN_PROGRESS | - |
@@ -73,7 +73,7 @@
 | UI-VPM-RENDER | ui_core | `results-render-core.js:353` | 505 | P1 | IN_PROGRESS | - |
 | UI-ZHL-RESULTS | ui_core | `results-render-core.js:858` | 464 | P1 | IN_PROGRESS | - |
 | UI-GAS-INPUTS | ui_core | `gas-cards-core.js:15` | 222 | P1 | IN_PROGRESS | - |
-| UI-GAS-CARDS | ui_core | `gas-cards-core.js:237` | 283 | P1 | IN_PROGRESS | - |
+| UI-GAS-CARDS | ui_core | `gas-cards-core.js:237` | 282 | P1 | IN_PROGRESS | ISSUE220-STALE-SCHEDULE |
 | UI-ZHL-HEADLESS-HELPERS | web_runtime | `zhl-headless-adapter.js:23` | 194 | P1 | VERIFIED | EXT-05, COV-01 |
 | UI-ZHL-HEADLESS-ENGINE | web_runtime | `zhl-headless-adapter.js:217` | 91 | P0 | VERIFIED | EXT-05, COV-01 |
 | UI-GRAPH-ENGINE | ui_core | `dive-graph-engine.js:1` | 141 | P2 | IN_PROGRESS | - |
@@ -127,6 +127,7 @@
 | TEST-ISSUE-140-REGRESSION | test_infrastructure | `dev/issue140_regression.py:1` | 99 | P1 | VERIFIED | REG-08, REG-09 |
 | TEST-GAS-CORE-REGRESSION | test_infrastructure | `dev/gas_core_regression.py:1` | 129 | P1 | VERIFIED | REG-10, REG-11, REG-12 |
 | TEST-ISSUE-141-REGRESSION | test_infrastructure | `dev/issue141_regression.py:1` | 108 | P1 | VERIFIED | REG-15, REG-16, REG-18 |
+| TEST-ISSUE-220-REGRESSION | test_infrastructure | `dev/issue220_regression.py:1` | 140 | P1 | IN_PROGRESS | ISSUE220-AIR-ONLY, ISSUE220-TRAVEL-ENABLED, ISSUE220-EXPLICIT-OFF, ISSUE220-LEGACY-FALLBACK, ISSUE220-STALE-SCHEDULE |
 | TEST-ISSUE-142-REGRESSION | test_infrastructure | `dev/surf_interval_regression.py:1` | 124 | P1 | VERIFIED | REG-17, REG-19, REG-20, REG-21 |
 | TEST-ANDROID-COMPILE | test_infrastructure | `dev/run_android_compile_check.py:1` | 101 | P2 | VERIFIED | ANDROID-01 |
 | TEST-ENGINE-VALIDATION | test_infrastructure | `engine_validation_regression.py:1` | 585 | P1 | VERIFIED | REG-01, REG-139, COV-01 |
