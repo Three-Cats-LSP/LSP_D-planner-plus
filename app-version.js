@@ -4,5 +4,5 @@
  */
 (function (g) {
   'use strict';
-  g.APP_VERSION = '3.2.0';
+  g.APP_VERSION = '3.2.1';
 })(typeof self !== 'undefined' ? self : globalThis);
