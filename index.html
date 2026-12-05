@@ -5042,11 +5042,15 @@ function _renderProfilePresetModal() {
     const loadBtn = complete
       ? `<button onclick="loadProfilePreset(${i})" style="padding:5px 10px;background:var(--accent);border:none;border-radius:6px;color:#000;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;">Load</button>`
       : `<button disabled title="Run Setup to confirm mode and units before loading" style="padding:5px 10px;background:var(--accent);border:none;border-radius:6px;color:#000;font-family:inherit;font-size:10px;font-weight:700;opacity:0.45;cursor:not-allowed;">Load</button>`;
+    // Older saves can have a T: label even when the saved travel gas was off.
+    const summary = p.travelActive === false && p.gases && /(?:^|\s)T:/.test(p.summary ?? '')
+      ? _profileGasSummary(p.gases, false)
+      : p.summary;
     return `
     <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--bg-alt);">
       <div style="flex:1;min-width:0;">
         <div style="color:var(--text);font-weight:700;font-size:12px;">${escapeHtmlText(p.name)}</div>
-        <div style="color:var(--muted);font-size:10px;margin-top:1px;">${modeLabel} · ${depthLine}${p.summary ? ' · ' + escapeHtmlText(p.summary) : ''}</div>
+        <div style="color:var(--muted);font-size:10px;margin-top:1px;">${modeLabel} · ${depthLine}${summary ? ' · ' + escapeHtmlText(summary) : ''}</div>
       </div>
       ${setupBtn}
       ${loadBtn}
@@ -5075,7 +5079,7 @@ function _snapshotProfileGases() {
   return g;
 }
 
-function _profileGasSummary(gases) {
+function _profileGasSummary(gases, travelActive) {
   if (gases.gasMix != null) {
     const mix = gases.gasMix || 'air';
     return mix === 'custom' ? (gases.customO2 || '?') + '%' : mix;
@@ -5083,7 +5087,7 @@ function _profileGasSummary(gases) {
   const bot = gases.decoGas || 'air';
   const parts = [bot === 'custom' ? (gases.decoCustomO2 || '?') + '%' :
                  bot === 'trimix' ? (gases.botTrimixO2||'?') + '/' + (gases.botTrimixHe||'?') : bot];
-  if (gases.travelGasMix && gases.travelGasMix !== 'none')
+  if (travelActive && gases.travelGasMix && gases.travelGasMix !== 'none')
     parts.push('T:' + (gases.travelGasMix === 'custom' ? (gases.travelGasCustomO2||'?')+'%' :
                        gases.travelGasMix === 'trimix' ? (gases.travelGasTrimixO2||'?')+'/'+(gases.travelGasTrimixHe||'?') : gases.travelGasMix));
   if (gases.dg1Mix && gases.dg1Mix !== 'none')
@@ -5104,7 +5108,9 @@ function saveNewProfilePreset() {
   const du = units === 'metric' ? 'm' : 'ft';
   const plannerMode = plannerAlgo === 'rec' ? 'rec' : 'tec';
   const gases = _snapshotProfileGases();
-  const defName = `${displayDepth}${du} / ${bt}min / ${_profileGasSummary(gases)}`;
+  const travelActive = plannerMode === 'tec' && isTravelGasConfigured();
+  const summary = _profileGasSummary(gases, travelActive);
+  const defName = `${displayDepth}${du} / ${bt}min / ${summary}`;
   const name = (window.prompt('Profile name:', defName) || '').trim();
   if (!name) return;
   presets.push({
@@ -5117,8 +5123,8 @@ function saveNewProfilePreset() {
     unitsAtSave: units,
     depth: String(displayDepth),
     gases,
-    summary: _profileGasSummary(gases),
-    travelActive: isTravelGasConfigured(),
+    summary,
+    travelActive,
   });
   saveProfilePresets(presets);
   _renderProfilePresetModal();
@@ -5167,8 +5173,14 @@ function loadProfilePreset(idx) {
       updateGasMODDisplays?.();
     }
   }
-  if (_presetPlannerMode(p) === 'tec' && (p.travelActive || (p.summary && /(?:^|\s)T:/.test(p.summary)))) addTravelGas();
-  else if (_presetPlannerMode(p) === 'tec') removeTravelGas();
+  if (_presetPlannerMode(p) === 'tec') {
+    // Only legacy presets without an explicit on/off state need the summary.
+    const travelActive = typeof p.travelActive === 'boolean'
+      ? p.travelActive
+      : /(?:^|\s)T:/.test(p.summary ?? '');
+    if (travelActive) addTravelGas();
+    else removeTravelGas();
+  }
   _syncDepthBtSteppers?.();
   updateCcrGasValidation?.();
   updateGasMODDisplays?.();
