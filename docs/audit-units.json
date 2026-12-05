@@ -3395,7 +3395,7 @@
       "boundary": {
         "type": "whole_file"
       },
-      "fingerprint": "d72ce8e1e48b12690ae45612369e78360b86bfab88895f9c2a86391643b102a8",
+      "fingerprint": "9218ee9a94810c1ab1c2650c518f5184648dde7723406c0133309015ddc6420e",
       "last_read_fingerprint": null,
       "evidence": [],
       "regression_cases": [],
@@ -3452,7 +3452,7 @@
       "boundary": {
         "type": "whole_file"
       },
-      "fingerprint": "a99ceb91bc02eaa1d9bb461b7bcd01165145c3cdbbd9a7c7364837518bd89225",
+      "fingerprint": "657dcaec8921918843c35b0653078d0d4991d8f3b50473de2e2fff6cb5391e00",
       "last_read_fingerprint": null,
       "evidence": [],
       "regression_cases": [],
@@ -3553,7 +3553,7 @@
       "boundary": {
         "type": "whole_file"
       },
-      "fingerprint": "eb8d2d2e0e0df16ee89ba32cc0d47e37e90bbabe136dc50f116ef9b7a51621b5",
+      "fingerprint": "84c0e282327d128eaee4581429e3bdebe810dcb60fe3ca9c9c58038334d3b136",
       "last_read_fingerprint": null,
       "audit_issue": 168,
       "evidence": [],
@@ -6313,7 +6313,7 @@
     },
     {
       "cycle": "R16",
-      "max_new_application_lines": 505,
+      "max_new_application_lines": 504,
       "application_units": [
         "UI-GAS-INPUTS",
         "UI-GAS-CARDS"
@@ -6321,7 +6321,7 @@
       "engine_reverification": [
         "ENG-ZHL-GAS"
       ],
-      "acceptance": "V4 R16: Gas input/card UI risk-first READ; current lines: 505; sessions: 1"
+      "acceptance": "V4 R16: Gas input/card UI risk-first READ; current lines: 504; sessions: 1"
     },
     {
       "cycle": "R17",

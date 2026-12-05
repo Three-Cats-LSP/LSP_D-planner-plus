@@ -4,6 +4,13 @@ All notable changes to LSP D-Planner+ are documented here.
 
 ---
 
+## v3.2.1 — 2026-12-05
+
+- Fixed an issue where restoring a saved open-circuit profile could turn on travel gas even though it was disabled ([#220](https://github.com/Three-Cats-LSP/LSP_D-planner-plus/issues/220)).
+- Preserved compatibility with older saved profiles and added five browser regression scenarios.
+
+---
+
 ## v2.53.00 — 2026-06-29
 
 ### Engine dedup follow-up (issue #125) + version bump
